@@ -1,0 +1,681 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+.technology-page {
+  min-height: 100vh;
+  padding: 34px 22px 70px;
+  color: #f6f2ea;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.technology-shell {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.technology-page button {
+  font: inherit;
+}
+
+.technology-back,
+.technology-bottom-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid rgba(255,98,87,0.22);
+  border-radius: 999px;
+  padding: 10px 16px;
+  color: #f6f2ea;
+  background: rgba(246,242,234,0.045);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.technology-back:hover,
+.technology-bottom-back:hover {
+  border-color: rgba(255,98,87,0.65);
+  background: rgba(255,98,87,0.16);
+  translate: 0 -3px;
+}
+
+.technology-hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: 25px;
+  padding: 58px 48px 46px;
+  border: 1px solid rgba(255,98,87,0.2);
+  border-radius: 28px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,98,87,0.25), transparent 48%),
+    linear-gradient(145deg, rgba(17,26,61,0.95), rgba(17,26,61,0.96));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+}
+
+.technology-hero::before,
+.technology-hero::after {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(255,98,87,0.10);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.technology-hero::before {
+  top: -115px;
+  left: -70px;
+}
+
+.technology-hero::after {
+  right: -100px;
+  bottom: -130px;
+  width: 260px;
+  height: 260px;
+}
+
+.technology-eyebrow,
+.technology-section-kicker {
+  color: #ffd9d3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.technology-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.technology-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff9a8d;
+  box-shadow: 0 0 13px rgba(255,98,87,0.8);
+}
+
+.technology-hero-icon {
+  display: grid;
+  width: 70px;
+  height: 70px;
+  margin: 24px auto 19px;
+  place-items: center;
+  border: 1px solid rgba(255,98,87,0.35);
+  border-radius: 22px;
+  color: #f6f2ea;
+  background: linear-gradient(145deg, rgba(255,98,87,0.25), rgba(255,98,87,0.15));
+  box-shadow: 0 10px 35px rgba(255,98,87,0.2);
+}
+
+.technology-hero h1,
+.technology-section-heading h2,
+.technology-completion h2 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.technology-hero h1 {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.13;
+  letter-spacing: -1.8px;
+}
+
+.technology-hero-lead {
+  max-width: 690px;
+  margin: 18px auto 0;
+  color: #dcdde8;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.technology-hero-tanglish {
+  max-width: 690px;
+  margin: 10px auto 0;
+  color: #ffd9d3;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.technology-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 25px;
+}
+
+.technology-hero-tags span {
+  padding: 7px 13px;
+  border: 1px solid rgba(255,98,87,0.2);
+  border-radius: 999px;
+  color: #ffd9d3;
+  background: rgba(246,242,234,0.045);
+  font-size: 12px;
+}
+
+.technology-section {
+  margin-top: 76px;
+}
+
+.technology-section-heading {
+  margin-bottom: 25px;
+}
+
+.technology-section-heading h2 {
+  margin: 10px 0 8px;
+  color: #f6f2ea;
+  font-size: clamp(24px, 3.4vw, 33px);
+  letter-spacing: -0.9px;
+}
+
+.technology-section-heading > p {
+  margin: 0;
+  color: #bfc2d4;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.technology-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.technology-step-card {
+  padding: 25px;
+  border: 1px solid rgba(255,98,87,0.15);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(17,26,61,0.94), rgba(17,26,61,0.94));
+  transition: border-color 0.25s ease, translate 0.25s ease;
+}
+
+.technology-step-card:hover {
+  border-color: rgba(255,98,87,0.42);
+  translate: 0 -4px;
+}
+
+.technology-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+}
+
+.technology-step-number {
+  color: #ffd9d3;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.technology-step-icon,
+.technology-domain-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255,98,87,0.22);
+  border-radius: 13px;
+  color: #ffd9d3;
+  background: rgba(255,98,87,0.13);
+}
+
+.technology-step-card h3,
+.technology-domain-card h3 {
+  margin: 0 0 9px;
+  color: #f6f2ea;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+}
+
+.technology-step-description,
+.technology-domain-card > p {
+  color: #bfc2d4;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.technology-step-description {
+  margin: 0 0 12px;
+}
+
+.technology-tanglish {
+  margin: 0;
+  padding: 11px 13px;
+  border-left: 2px solid #ff9a8d;
+  border-radius: 0 9px 9px 0;
+  color: #ffd9d3;
+  background: rgba(255,98,87,0.09);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.technology-tanglish strong {
+  color: #f6f2ea;
+}
+
+.technology-point-list {
+  display: grid;
+  gap: 9px;
+  margin: 17px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.technology-point-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #dcdde8;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.technology-point-list svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: #ff9a8d;
+}
+
+.technology-example {
+  margin-top: 16px;
+  padding: 13px 14px;
+  border: 1px solid rgba(255,98,87,0.15);
+  border-radius: 12px;
+  background: rgba(255,98,87,0.055);
+}
+
+.technology-example strong {
+  color: #ff9a8d;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.technology-example p {
+  margin: 6px 0 0;
+  color: #d3d5e2;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.technology-domain-section {
+  padding: 30px;
+  border: 1px solid rgba(255,98,87,0.12);
+  border-radius: 23px;
+  background: rgba(17,26,61,0.72);
+}
+
+.technology-domain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.technology-domain-card {
+  padding: 18px;
+  border: 1px solid rgba(255,98,87,0.13);
+  border-radius: 15px;
+  background: rgba(246,242,234,0.025);
+}
+
+.technology-domain-icon {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 14px;
+}
+
+.technology-domain-card h3 {
+  font-size: 15px;
+}
+
+.technology-domain-card > p {
+  margin: 7px 0 0;
+  font-size: 11px;
+}
+
+.technology-domain-card .technology-domain-examples {
+  color: #ffd9d3;
+  font-weight: 600;
+}
+
+.technology-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255,98,87,0.2);
+  border-radius: 14px;
+  color: #ff9a8d;
+  background: rgba(255,98,87,0.06);
+}
+
+.technology-note svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.technology-note p {
+  margin: 0;
+  color: #d3d5e2;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.technology-note strong {
+  color: #ff9a8d;
+}
+
+.technology-note span {
+  color: #ff9a8d;
+}
+
+.technology-case-study {
+  overflow: hidden;
+  border: 1px solid rgba(255,98,87,0.17);
+  border-radius: 21px;
+  background: linear-gradient(145deg, rgba(17,26,61,0.96), rgba(17,26,61,0.96));
+}
+
+.technology-case-intro {
+  padding: 27px 28px 22px;
+}
+
+.technology-case-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ff9a8d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.technology-case-intro h3 {
+  margin: 13px 0 9px;
+  color: #f6f2ea;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 23px;
+}
+
+.technology-case-intro > p {
+  max-width: 800px;
+  color: #d3d5e2;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.technology-case-intro .technology-tanglish {
+  max-width: 800px;
+  margin-top: 13px;
+}
+
+.technology-case-flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  border-top: 1px solid rgba(255,98,87,0.12);
+  border-bottom: 1px solid rgba(255,98,87,0.12);
+  background: rgba(255,98,87,0.12);
+}
+
+.technology-flow-item {
+  min-height: 150px;
+  padding: 19px 16px;
+  background: #070b1c;
+}
+
+.technology-flow-item > span {
+  display: block;
+  margin-bottom: 12px;
+  color: #ffd9d3;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.technology-flow-item strong {
+  color: #f6f2ea;
+  font-size: 13px;
+}
+
+.technology-flow-item p {
+  margin: 8px 0 0;
+  color: #bfc2d4;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.technology-case-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 18px 25px;
+  color: #ff9a8d;
+  background: rgba(255,98,87,0.07);
+}
+
+.technology-case-footer svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.technology-case-footer p {
+  margin: 0;
+  color: #d3d5e2;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.technology-case-footer strong {
+  color: #ffd9d3;
+}
+
+.technology-questions {
+  display: grid;
+  gap: 9px;
+}
+
+.technology-question {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 18px;
+  border: 1px solid rgba(255,98,87,0.13);
+  border-radius: 13px;
+  background: rgba(17,26,61,0.76);
+}
+
+.technology-question > span {
+  color: #ffd9d3;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.technology-question p {
+  flex: 1;
+  margin: 0;
+  color: #dcdde8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.technology-question svg {
+  color: #bfc2d4;
+}
+
+.technology-completion {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  margin-top: 65px;
+  padding: 25px;
+  border: 1px solid rgba(255,98,87,0.22);
+  border-radius: 19px;
+  background: linear-gradient(110deg, rgba(255,98,87,0.19), rgba(17,26,61,0.2));
+}
+
+.technology-completion-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 47px;
+  height: 47px;
+  place-items: center;
+  border-radius: 14px;
+  color: #ffd9d3;
+  background: rgba(255,98,87,0.18);
+}
+
+.technology-completion h2 {
+  margin: 1px 0 7px;
+  color: #f6f2ea;
+  font-size: 20px;
+}
+
+.technology-completion p {
+  margin: 0;
+  color: #d3d5e2;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.technology-completion .technology-completion-tanglish {
+  margin-top: 5px;
+  color: #ffd9d3;
+  font-size: 12px;
+}
+
+.technology-bottom-back {
+  display: flex;
+  width: fit-content;
+  margin: 30px auto 0;
+  padding: 12px 20px;
+}
+
+@media (max-width: 800px) {
+  .technology-domain-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .technology-case-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .technology-flow-item {
+    min-height: 125px;
+  }
+
+  .technology-flow-item:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .technology-page {
+    padding: 22px 14px 50px;
+  }
+
+  .technology-hero {
+    padding: 40px 20px 32px;
+    border-radius: 21px;
+  }
+
+  .technology-hero h1 {
+    font-size: 31px;
+    letter-spacing: -1.1px;
+  }
+
+  .technology-hero-lead {
+    font-size: 14px;
+  }
+
+  .technology-section {
+    margin-top: 54px;
+  }
+
+  .technology-steps,
+  .technology-domain-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .technology-step-card {
+    padding: 21px;
+  }
+
+  .technology-domain-section {
+    padding: 20px;
+  }
+
+  .technology-case-intro {
+    padding: 22px 20px;
+  }
+
+  .technology-case-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .technology-flow-item,
+  .technology-flow-item:last-child {
+    min-height: auto;
+    padding: 16px 20px;
+  }
+
+  .technology-completion {
+    gap: 12px;
+    padding: 19px;
+  }
+
+  .technology-completion h2 {
+    font-size: 17px;
+  }
+
+  .technology-question {
+    gap: 11px;
+    padding: 13px;
+  }
+
+  .technology-question p {
+    font-size: 12px;
+  }
+}
+
+
+/* ===== Animations ===== */
+.technology-hero > * { animation: tech-rise .7s ease backwards; }
+.technology-hero > :nth-child(2) { animation-delay: .1s; }
+.technology-hero > :nth-child(3) { animation-delay: .2s; }
+.technology-hero > :nth-child(4) { animation-delay: .3s; }
+.technology-hero > :nth-child(5) { animation-delay: .4s; }
+.technology-hero > :nth-child(6) { animation-delay: .5s; }
+.technology-hero > .technology-hero-icon { animation: tech-rise .7s ease .1s backwards, tech-float 3s ease-in-out 1s infinite; }
+
+.technology-hero::before, .technology-hero::after { border-color: rgba(255,98,87,.3); animation: tech-orbit 7s ease-in-out infinite alternate; }
+.technology-hero::after { animation-delay: -3s; }
+.technology-eyebrow-dot { animation: tech-pulse 1.8s ease-out infinite; }
+
+.technology-step-card, .technology-domain-card, .technology-question, .technology-note { transition: translate .25s, border-color .25s, box-shadow .25s; }
+.technology-step-card:hover, .technology-domain-card:hover, .technology-question:hover, .technology-note:hover { translate: 0 -4px; border-color: #ff6257; box-shadow: 0 14px 30px rgba(255,98,87,.2); }
+.technology-flow-item { transition: background .25s; }
+.technology-flow-item:hover { background: #111a3d; }
+
+@supports (animation-timeline: view()) {
+  .technology-step-card, .technology-domain-card, .technology-question, .technology-note { animation: tech-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+
+@keyframes tech-rise   { from { opacity: 0; translate: 0 22px; } }
+@keyframes tech-float  { 50% { translate: 0 -8px; } }
+@keyframes tech-orbit  { to { translate: 25px 18px; scale: 1.15; } }
+@keyframes tech-pulse  { from { box-shadow: 0 0 0 0 rgba(255,98,87,.8); } to { box-shadow: 0 0 0 10px rgba(255,98,87,0); } }
+@keyframes tech-reveal { from { opacity: 0; translate: 0 34px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .technology-page *, .technology-page *::before, .technology-page *::after { animation: none !important; transition: none !important; }
+}

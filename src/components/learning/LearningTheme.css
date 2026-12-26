@@ -1,0 +1,208 @@
+/* =====================================================
+   LearningTheme.css : navy space theme + animations
+   Import AFTER Learning.css
+   ===================================================== */
+
+.learning-page {
+  --bg: #070b1f;
+  --card: rgba(22, 29, 66, 0.82);
+  --line: rgba(139, 124, 255, 0.28);
+  --purple: #8b5cf6;
+  --blue: #38bdf8;
+  --gold: #fbbf24;
+  --text: #eef1ff;
+  --muted: #b4bbdd;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- Animated background ---------- */
+
+/* floating colour glow */
+.learning-page::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(139, 92, 246, 0.38), transparent 38%),
+    radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.26), transparent 36%),
+    radial-gradient(circle at 60% 85%, rgba(251, 191, 36, 0.14), transparent 34%),
+    linear-gradient(160deg, #070b1f, #120f35 55%, #071a33);
+  animation: lt-aurora 18s ease-in-out infinite alternate;
+}
+
+/* twinkling stars */
+.learning-page::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #c7d2fe, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #fde68a, transparent),
+    radial-gradient(1px 1px at 210px 180px, #fff, transparent);
+  background-size: 240px 220px;
+  animation: lt-twinkle 4s ease-in-out infinite alternate;
+}
+
+/* ---------- Text ---------- */
+
+.learning-page :is(h1, h2, h3) { color: var(--text); }
+.learning-page :is(p, li) { color: var(--muted); }
+
+.learning-page h1 em,
+.learning-page .learning-nav strong span {
+  background: linear-gradient(90deg, var(--blue), #c084fc, var(--gold), var(--blue));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lt-shine 6s linear infinite;
+}
+
+.learning-page :is(.learning-label, .topic-tag, .case-language-label) {
+  color: var(--gold);
+}
+
+.learning-page :is(.topic-tag, .topic-count, .case-study-language-note) {
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+/* ---------- Sections ---------- */
+
+.learning-page :is(
+  .learning-nav, .learning-hero, .topic-section, .learning-footer,
+  .problem-hero, .case-study-hero, .solution-study-hero,
+  .society-examples, .case-study-intro, .case-steps-section,
+  .complete-case-example, .case-practice-section,
+  .solution-intro, .solution-steps-section,
+  .solution-complete-example, .solution-practice-section
+) {
+  background: transparent;
+}
+
+.learning-page :is(.learning-hero, .problem-hero, .case-study-hero, .solution-study-hero) > * {
+  animation: lt-rise 0.7s ease both;
+}
+.learning-page :is(.learning-hero, .problem-hero, .case-study-hero, .solution-study-hero) > :nth-child(2) { animation-delay: 0.12s; }
+.learning-page :is(.learning-hero, .problem-hero, .case-study-hero, .solution-study-hero) > :nth-child(3) { animation-delay: 0.24s; }
+.learning-page :is(.learning-hero, .problem-hero, .case-study-hero, .solution-study-hero) > :nth-child(4) { animation-delay: 0.36s; }
+
+/* h1 em keeps both rise and shine */
+.learning-page h1 em { display: inline-block; }
+
+/* ---------- Glass cards ---------- */
+
+.learning-page :is(
+  .topic-card, .problem-option-card, .society-example, .problem-tip,
+  .case-language-card, .case-step-card, .case-summary-grid article,
+  .case-practice-item, .case-study-tip, .case-example-banner,
+  .case-final-statement, .solution-problem-banner, .solution-proposal,
+  .solution-feature-grid article, .solution-feasibility-grid article,
+  .solution-impact
+) {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--text);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.learning-page :is(
+  .topic-card, .problem-option-card, .society-example, .case-language-card,
+  .case-step-card, .case-summary-grid article, .case-practice-item,
+  .solution-feature-grid article, .solution-feasibility-grid article
+):hover {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4), 0 16px 44px rgba(139, 92, 246, 0.45);
+}
+
+.learning-page :is(.case-question, .case-example, .case-explanation > div) {
+  background: rgba(139, 92, 246, 0.12);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.learning-page :is(.topic-number, .case-step-number, .case-practice-item > span) {
+  color: var(--blue);
+}
+
+/* ---------- Icons ---------- */
+
+.learning-page :is(.topic-icon, .problem-option-icon, .case-step-icon, .case-banner-icon) {
+  display: inline-block;
+  animation: lt-float 3s ease-in-out infinite;
+}
+
+/* ---------- Buttons ---------- */
+
+.learning-page :is(.topic-button, .problem-action, .problem-back, .learning-nav button) {
+  background: linear-gradient(90deg, #7c3aed, #2563eb, #7c3aed);
+  background-size: 200% 100%;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-position 0.5s, box-shadow 0.3s, translate 0.2s;
+}
+
+.learning-page :is(.topic-button, .problem-action, .problem-back, .learning-nav button):hover {
+  background-position: 100% 0;
+  box-shadow: 0 6px 22px rgba(124, 58, 237, 0.6);
+  translate: 0 -2px;
+}
+
+.learning-page :is(a, button):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- Scroll reveal (supported browsers only) ---------- */
+
+@supports (animation-timeline: view()) {
+  .learning-page :is(
+    .society-example, .case-language-card, .case-step-card,
+    .case-summary-grid article, .case-practice-item,
+    .solution-feature-grid article, .solution-feasibility-grid article
+  ) {
+    animation: lt-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes lt-aurora {
+  from { transform: translate(-3%, -2%) scale(1); }
+  to   { transform: translate(3%, 3%) scale(1.1); }
+}
+@keyframes lt-twinkle { from { opacity: 0.25; } to { opacity: 0.8; } }
+@keyframes lt-shine   { to { background-position: -300% 0; } }
+@keyframes lt-float   { 50% { translate: 0 -7px; } }
+@keyframes lt-rise    { from { opacity: 0; translate: 0 24px; } }
+@keyframes lt-reveal  { from { opacity: 0; translate: 0 40px; } }
+
+/* h1 heading inside hero: rise + keep gradient moving */
+.learning-page h1 em { animation: lt-shine 6s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .learning-page,
+  .learning-page *,
+  .learning-page::before,
+  .learning-page::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

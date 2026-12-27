@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -39,6 +38,7 @@ import TechnologyDevelopment from './TechnologyDevelopment.jsx';
 import PptDocumentation from './PptDocumentation.jsx';
 import ProjectPresentation from './ProjectPresentation.jsx';
 import WinningStrategies from './WinningStrategies.jsx';
+import SectionMenu from './SectionMenu.jsx';
 
 
 // ==========================================
@@ -1064,6 +1064,14 @@ export default function Learning({ onBack }) {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {selectedTopic && (
+        <SectionMenu
+          topics={TOPICS}
+          current={selectedTopic}
+          onSelect={setSelectedTopic}
+        />
+      )}
     </motion.main>
   );
 }

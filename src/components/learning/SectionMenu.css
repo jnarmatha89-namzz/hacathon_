@@ -1,0 +1,45 @@
+.section-menu-burger {
+  position: fixed; top: 16px; right: 16px; z-index: 1002;
+  display: grid; place-content: center; gap: 5px; width: 48px; height: 48px;
+  border: 0; border-radius: 14px; background: #ff6257; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(255, 98, 87, .4);
+}
+.section-menu-burger span {
+  display: block; width: 22px; height: 3px; border-radius: 3px; background: #070b1c;
+  transition: transform .25s, opacity .25s;
+}
+.is-open .section-menu-burger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.is-open .section-menu-burger span:nth-child(2) { opacity: 0; }
+.is-open .section-menu-burger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.section-menu-overlay {
+  position: fixed; inset: 0; z-index: 1000; background: rgba(3, 5, 14, .6);
+  opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+.is-open .section-menu-overlay { opacity: 1; pointer-events: auto; }
+
+.section-menu-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 1001;
+  width: min(320px, 85vw); padding: 76px 16px 24px; overflow-y: auto;
+  background: #111a3d; border-left: 1px solid rgba(255, 98, 87, .4);
+  transform: translateX(100%); visibility: hidden;
+  transition: transform .3s ease, visibility .3s;
+}
+.is-open .section-menu-panel { transform: none; visibility: visible; }
+
+.section-menu-panel h4 {
+  margin: 18px 8px 8px; color: #ff9a8d; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+}
+.section-menu-panel button {
+  display: block; width: 100%; margin-bottom: 4px; padding: 11px 12px; text-align: left;
+  border: 0; border-left: 3px solid transparent; border-radius: 8px;
+  background: transparent; color: #f6f2ea; font: inherit; font-size: 14px; cursor: pointer;
+}
+.section-menu-panel button:hover { background: rgba(246, 242, 234, .08); }
+.section-menu-panel button.is-active { border-left-color: #ff6257; background: rgba(255, 98, 87, .16); }
+.section-menu-panel small { color: #ff9a8d; margin-right: 6px; }
+.section-menu button:focus-visible { outline: 2px solid #f6f2ea; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .section-menu * { transition: none !important; }
+}

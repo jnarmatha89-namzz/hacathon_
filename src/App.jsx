@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 
-import Chatbot from './components/chatbot/chatbot.jsx';
+import Chatbot from './components/chatbot/Chatbot.jsx';
 import Intro from './components/intro/Intro.jsx';
 import Home from './components/home/Home.jsx';
 import Learning from './components/learning/Learning.jsx';

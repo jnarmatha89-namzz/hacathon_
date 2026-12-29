@@ -2,7 +2,7 @@ import { useState } from "react";
 import { MessageCircle, X, Send, Bot, User, LoaderCircle } from "lucide-react";
 import "./Chatbot.css";
 
-const API_URL = "http://localhost:5000/api/chat";
+const API_URL = "https://hacathon-p8lg.onrender.com/api/chat";
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);

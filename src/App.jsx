@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 
+import Chatbot from './components/chatbot/chatbot.jsx';
 import Intro from './components/intro/Intro.jsx';
 import Home from './components/home/Home.jsx';
 import Learning from './components/learning/Learning.jsx';
@@ -11,36 +12,45 @@ export default function App() {
   const [showLearning, setShowLearning] = useState(false);
 
   return (
-    <MotionConfig reducedMotion="user" transition={{ duration: 0.35 }}>
-      <AnimatePresence mode="wait">
+    <MotionConfig
+      reducedMotion="user"
+      transition={{ duration: 0.35 }}
+    >
+      <>
+        <AnimatePresence mode="wait">
 
-        {/* Intro Animation */}
-        {showIntro && (
-          <Intro
-            key="intro"
-            onDone={() => setShowIntro(false)}
-          />
-        )}
+          {/* Intro Animation */}
+          {showIntro && (
+            <Intro
+              key="intro"
+              onDone={() => setShowIntro(false)}
+            />
+          )}
 
-        {/* Home Page */}
-        {!showIntro && !showLearning && (
-          <Home
-            key="home"
-            active={true}
-            onReplay={() => setShowIntro(true)}
-            onExplore={() => setShowLearning(true)}
-          />
-        )}
+          {/* Home Page */}
+          {!showIntro && !showLearning && (
+            <Home
+              key="home"
+              active={true}
+              onReplay={() => setShowIntro(true)}
+              onExplore={() => setShowLearning(true)}
+            />
+          )}
 
-        {/* Learning Page */}
-        {!showIntro && showLearning && (
-          <Learning
-            key="learning"
-            onBack={() => setShowLearning(false)}
-          />
-        )}
+          {/* Learning Page */}
+          {!showIntro && showLearning && (
+            <Learning
+              key="learning"
+              onBack={() => setShowLearning(false)}
+            />
+          )}
 
-      </AnimatePresence>
+        </AnimatePresence>
+
+        {/* AI Chatbot */}
+        <Chatbot />
+
+      </>
     </MotionConfig>
   );
 }

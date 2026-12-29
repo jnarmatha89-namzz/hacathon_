@@ -3,3 +3,5 @@ dist/
 .env
 .env.local
 .DS_Store
+Server/node_modules/
+server/.env
